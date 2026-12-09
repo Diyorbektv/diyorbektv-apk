@@ -14,18 +14,24 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Build APK directly
+      - name: Generate Vector Icons & Build APK
         run: |
           BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
           PLATFORM=$(ls -d $ANDROID_HOME/platforms/android-* | sort -V | tail -n 1)
-          mkdir -p out/gen out/obj out/dex
+          mkdir -p out/gen out/obj out/dex out/res/drawable out/res_compiled
 
-          echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPG1hbmlmZXN0IHhtbG5zOmFuZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCIgcGFja2FnZT0idXouZGl5b3JiZWsudHYiIGFuZHJvaWQ6dmVyc2lvbkNvZGU9IjEiIGFuZHJvaWQ6dmVyc2lvbk5hbWU9IjEuMC4xIj4KPHVzZXMtc2RrIGFuZHJvaWQ6bWluU2RrVmVyc2lvbj0iMjEiIGFuZHJvaWQ6dGFyZ2V0U2RrVmVyc2lvbj0iMzQiIC8+Cjx1c2VzLXBlcm1pc3Npb24gYW5kcm9pZDpuYW1lPSJhbmRyb2lkLnBlcm1pc3Npb24uSU5URVJORVQiIC8+Cjx1c2VzLWZlYXR1cmUgYW5kcm9pZDpuYW1lPSJhbmRyb2lkLnNvZnR3YXJlLmxlYW5iYWNrIiBhbmRyb2lkOnJlcXVpcmVkPSJmYWxzZSIgLz4KPHVzZXMtZmVhdHVyZSBhbmRyb2lkOm5hbWU9ImFuZHJvaWQuaGFyZHdhcmUudG91Y2hzY3JlZW4iIGFuZHJvaWQ6cmVxdWlyZWQ9ImZhbHNlIiAvPgo8YXBwbGljYXRpb24gYW5kcm9pZDpsYWJlbD0iRGl5b3JiZWsgVFYiIGFuZHJvaWQ6dXNlc0NsZWFydGV4dFRyYWZmaWM9InRydWUiIGFuZHJvaWQ6dGhlbWU9IkBhbmRyb2lkOnN0eWxlL1RoZW1lLk5vVGl0bGVCYXIuRnVsbHNjcmVlbiI+CjxhY3Rpdml0eSBhbmRyb2lkOm5hbWU9Ii5NYWluQWN0aXZpdHkiIGFuZHJvaWQ6ZXhwb3J0ZWQ9InRydWUiIGFuZHJvaWQ6c2NyZWVuT3JpZW50YXRpb249ImxhbmRzY2FwZSI+CjxpbnRlbnQtZmlsdGVyPgo8YWN0aW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5pbnRlbnQuYWN0aW9uLk1BSU4iIC8+CjxjYXRlZ29yeSBhbmRyb2lkOm5hbWU9ImFuZHJvaWQuaW50ZW50LmNhdGVnb3J5LkxBVU5DSEVSIiAvPgo8Y2F0ZWdvcnkgYW5kcm9pZDpuYW1lPSJhbmRyb2lkLmludGVudC5jYXRlZ29yeS5MRUFOQkFDS19MQVVOQ0hFUiIgLz4KPC9pbnRlbnQtZmlsdGVyPgo8L2FjdGl2aXR5Pgo8L2FwcGxpY2F0aW9uPgo8L21hbmlmZXN0Pgo=" | base64 -d > out/AndroidManifest.xml
+          echo "PHZlY3RvciB4bWxuczphbmRyb2lkPSJodHRwOi8vc2NoZW1hcy5hbmRyb2lkLmNvbS9hcGsvcmVzL2FuZHJvaWQiIGFuZHJvaWQ6d2lkdGg9IjEwOGRwIiBhbmRyb2lkOmhlaWdodD0iMTA4ZHAiIGFuZHJvaWQ6dmlld3BvcnRXaWR0aD0iMTA4IiBhbmRyb2lkOnZpZXdwb3J0SGVpZ2h0PSIxMDgiPjxwYXRoIGFuZHJvaWQ6ZmlsbENvbG9yPSIjMGYxNzJhIiBhbmRyb2lkOnBhdGhEYXRhPSJNMCAwaDEwOHYxMDhIMHoiLz48cGF0aCBhbmRyb2lkOmZpbGxDb2xvcj0iIzAyODRjNyIgYW5kcm9pZDpwYXRoRGF0YT0iTTI0IDEyaDYwYTEyIDEyIDAgMCAxIDEyIDEydjYwYTEyIDEyIDAgMCAxLTEyIDEySDI0YTEyIDEyIDAgMCAxLTEyLTEyVjI0YTEyIDEyIDAgMCAxIDEyLTEyeiIvPjxwYXRoIGFuZHJvaWQ6ZmlsbENvbG9yPSIjMGYxNzJhIiBhbmRyb2lkOnBhdGhEYXRhPSJNMjggMTZoNTJhMTIgMTIgMCAwIDEgMTIgMTJ2NTJhMTIgMTIgMCAwIDEtMTIgMTJIMjhBMTIgMTIgMCAwIDEgMTYgODBWMjhBMTIgMTIgMCAwIDEgMjggMTZ6Ii8+PHBhdGggYW5kcm9pZDpmaWxsQ29sb3I9IiMzOGJkZjgiIGFuZHJvaWQ6cGF0aERhdGE9Ik00NCAzNHY0MGwzMi0yMHoiLz48L3ZlY3Rvcj4K" | base64 -d > out/res/drawable/ic_launcher.xml
 
+          echo "PHZlY3RvciB4bWxuczphbmRyb2lkPSJodHRwOi8vc2NoZW1hcy5hbmRyb2lkLmNvbS9hcGsvcmVzL2FuZHJvaWQiIGFuZHJvaWQ6d2lkdGg9IjMyMGRwIiBhbmRyb2lkOmhlaWdodD0iMTgwZHAiIGFuZHJvaWQ6dmlld3BvcnRXaWR0aD0iMzIwIiBhbmRyb2lkOnZpZXdwb3J0SGVpZ2h0PSIxODAiPjxwYXRoIGFuZHJvaWQ6ZmlsbENvbG9yPSIjMGYxNzJhIiBhbmRyb2lkOnBhdGhEYXRhPSJNMCAwaDMyMHYxODBIMHoiLz48cGF0aCBhbmRyb2lkOmZpbGxDb2xvcj0iIzAyODRjNyIgYW5kcm9pZDpwYXRoRGF0YT0iTTEyIDEyaDI5NnYxNTZIMTJaIi8+PHBhdGggYW5kcm9pZDpmaWxsQ29sb3I9IiMwZjE3MmEiIGFuZHJvaWQ6cGF0aERhdGE9Ik0xOCAxOGgyODR2MTQ0SDE4eiIvPjxwYXRoIGFuZHJvaWQ6ZmlsbENvbG9yPSIjMzhiZGY4IiBhbmRyb2lkOnBhdGhEYXRhPSJNMTMwIDUwdjgwTDIwMCA5MHoiLz48L3ZlY3Rvcj4K" | base64 -d > out/res/drawable/tv_banner.xml
+
+          echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPG1hbmlmZXN0IHhtbG5zOmFuZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCIgcGFja2FnZT0idXouZGl5b3JiZWsudHYiIGFuZHJvaWQ6dmVyc2lvbkNvZGU9IjIiIGFuZHJvaWQ6dmVyc2lvbk5hbWU9IjIuMC4wIj4KPHVzZXMtc2RrIGFuZHJvaWQ6bWluU2RrVmVyc2lvbj0iMjEiIGFuZHJvaWQ6dGFyZ2V0U2RrVmVyc2lvbj0iMzQiIC8+Cjx1c2VzLXBlcm1pc3Npb24gYW5kcm9pZDpuYW1lPSJhbmRyb2lkLnBlcm1pc3Npb24uSU5URVJORVQiIC8+Cjx1c2VzLWZlYXR1cmUgYW5kcm9pZDpuYW1lPSJhbmRyb2lkLnNvZnR3YXJlLmxlYW5iYWNrIiBhbmRyb2lkOnJlcXVpcmVkPSJmYWxzZSIgLz4KPHVzZXMtZmVhdHVyZSBhbmRyb2lkOm5hbWU9ImFuZHJvaWQuaGFyZHdhcmUudG91Y2hzY3JlZW4iIGFuZHJvaWQ6cmVxdWlyZWQ9ImZhbHNlIiAvPgo8YXBwbGljYXRpb24gYW5kcm9pZDpsYWJlbD0iRGl5b3JiZWsgVFYiIGFuZHJvaWQ6aWNvbj0iQGRyYXdhYmxlL2ljX2xhdW5jaGVyIiBhbmRyb2lkOmJhbm5lcj0iQGRyYXdhYmxlL3R2X2Jhbm5lciIgYW5kcm9pZDpoYXJkd2FyZUFjY2VsZXJhdGVkPSJ0cnVlIiBhbmRyb2lkOnVzZXNDbGVhcnRleHRUcmFmZmljPSJ0cnVlIiBhbmRyb2lkOnRoZW1lPSJAYW5kcm9pZDpzdHlsZS9UaGVtZS5Ob1RpdGxlQmFyLkZ1bGxzY3JlZW4iPgo8YWN0aXZpdHkgYW5kcm9pZDpuYW1lPSIuTWFpbkFjdGl2aXR5IiBhbmRyb2lkOmV4cG9ydGVkPSJ0cnVlIiBhbmRyb2lkOnNjcmVlbk9yaWVudGF0aW9uPSJsYW5kc2NhcGUiPgo8aW50ZW50LWZpbHRlcj4KPGFjdGlvbiBhbmRyb2lkOm5hbWU9ImFuZHJvaWQuaW50ZW50LmFjdGlvbi5NQUlOIiAvPgo8Y2F0ZWdvcnkgYW5kcm9pZDpuYW1lPSJhbmRyb2lkLmludGVudC5jYXRlZ29yeS5MQVVOQ0hFUiIgLz4KPGNhdGVnb3J5IGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5pbnRlbnQuY2F0ZWdvcnkuTEVBTkJBQ0tfTEFVTkNIRVIiIC8+CjwvaW50ZW50LWZpbHRlcj4KPC9hY3Rpdml0eT4KPC9hcHBwbGljYXRpb24+CjwvbWFuaWZlc3Q+Cg==" | base64 -d > out/AndroidManifest.xml
+
+          $BUILD_TOOLS/aapt2 compile --dir out/res -o out/res_compiled/res.zip
           $BUILD_TOOLS/aapt2 link -o out/unaligned.apk \
             -I $PLATFORM/android.jar \
             --manifest out/AndroidManifest.xml \
-            --java out/gen
+            --java out/gen \
+            out/res_compiled/res.zip
 
           javac -source 11 -target 11 -cp $PLATFORM/android.jar -d out/obj MainActivity.java $(find out/gen -name "*.java")
           $BUILD_TOOLS/d8 --lib $PLATFORM/android.jar --output out/dex $(find out/obj -name "*.class")
@@ -35,10 +41,10 @@ jobs:
 
           $BUILD_TOOLS/zipalign -p 4 out/unsigned.apk out/aligned.apk
           keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=DiyorbekTV,O=Android,C=UZ"
-          $BUILD_TOOLS/apksigner sign --ks debug.keystore --ks-pass pass:android --out out/DiyorbekTV.apk out/aligned.apk
+          $BUILD_TOOLS/apksigner sign --ks debug.keystore --ks-pass pass:android --out out/DiyorbekTV-v2.apk out/aligned.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: DiyorbekTV-APK
-          path: out/DiyorbekTV.apk
+          name: DiyorbekTV-v2-APK
+          path: out/DiyorbekTV-v2.apk
