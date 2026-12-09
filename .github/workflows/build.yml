@@ -21,11 +21,20 @@ jobs:
           mkdir -p src/main/java/uz/diyorbek/tv
           cp MainActivity.java src/main/java/uz/diyorbek/tv/MainActivity.java
           cp AndroidManifest.xml src/main/AndroidManifest.xml
-          echo "rootProject.name = 'DiyorbekTV'" > settings.gradle
+          cat << 'EOF' > settings.gradle
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          rootProject.name = 'DiyorbekTV'
+          EOF
           gradle wrapper --gradle-version 8.2
           ./gradlew assembleDebug
       - name: Upload APK
-        uses: android-actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4
         with:
           name: DiyorbekTV-APK
           path: build/outputs/apk/debug/app-debug.apk
