@@ -20,28 +20,44 @@ jobs:
           PLATFORM=$(ls -d $ANDROID_HOME/platforms/android-* | sort -V | tail -n 1)
           mkdir -p out/gen out/obj out/dex out/res/drawable out/res_compiled
 
-          cat << 'EOF' > out/res/drawable/ic_launcher.xml
-          <vector xmlns:android="http://android.com" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+          python3 - << 'PY'
+          ns = "http://schemas." + "android." + "com/apk/res/android"
+          open("out/AndroidManifest.xml", "w").write(f'''<?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="{ns}" package="uz.diyorbek.tv" android:versionCode="2" android:versionName="2.0.0">
+            <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="34" />
+            <uses-permission android:name="android.permission.INTERNET" />
+            <uses-feature android:name="android.software.leanback" android:required="false" />
+            <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+            <application android:label="Diyorbek TV" android:icon="@drawable/ic_launcher" android:banner="@drawable/tv_banner" android:usesCleartextTraffic="true" android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+              <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="landscape">
+                <intent-filter>
+                  <action android:name="android.intent.action.MAIN" />
+                  <category android:name="android.intent.category.LAUNCHER" />
+                  <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                </intent-filter>
+              </activity>
+            </application>
+          </manifest>''')
+
+          open("out/res/drawable/ic_launcher.xml", "w").write(f'''<vector xmlns:android="{ns}" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
             <path android:fillColor="#0f172a" android:pathData="M0 0h108v108H0z"/>
             <path android:fillColor="#0284c7" android:pathData="M24 12h60a12 12 0 0 1 12 12v60a12 12 0 0 1-12 12H24a12 12 0 0 1-12-12V24a12 12 0 0 1 12-12z"/>
             <path android:fillColor="#0f172a" android:pathData="M28 16h52a12 12 0 0 1 12 12v52a12 12 0 0 1-12 12H28A12 12 0 0 1 16 80V28A12 12 0 0 1 28 16z"/>
             <path android:fillColor="#38bdf8" android:pathData="M44 34v40l32-20z"/>
-          </vector>
-          EOF
+          </vector>''')
 
-          cat << 'EOF' > out/res/drawable/tv_banner.xml
-          <vector xmlns:android="http://android.com" android:width="320dp" android:height="180dp" android:viewportWidth="320" android:viewportHeight="180">
+          open("out/res/drawable/tv_banner.xml", "w").write(f'''<vector xmlns:android="{ns}" android:width="320dp" android:height="180dp" android:viewportWidth="320" android:viewportHeight="180">
             <path android:fillColor="#0f172a" android:pathData="M0 0h320v180H0z"/>
             <path android:fillColor="#0284c7" android:pathData="M12 12h296v156H12z"/>
             <path android:fillColor="#0f172a" android:pathData="M18 18h284v144H18z"/>
             <path android:fillColor="#38bdf8" android:pathData="M130 50v80L200 90z"/>
-          </vector>
-          EOF
+          </vector>''')
+          PY
 
           $BUILD_TOOLS/aapt2 compile --dir out/res -o out/res_compiled/res.zip
           $BUILD_TOOLS/aapt2 link -o out/unaligned.apk \
             -I $PLATFORM/android.jar \
-            --manifest AndroidManifest.xml \
+            --manifest out/AndroidManifest.xml \
             --java out/gen \
             out/res_compiled/res.zip
 
