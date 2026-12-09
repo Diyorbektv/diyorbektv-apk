@@ -71,7 +71,7 @@ public class MainActivity extends Activity {
         root.addView(fullscreenContainer);
         setContentView(root);
 
-        webView.loadUrl("https://workers.dev");
+        webView.loadUrl("https://tv.diyorbek.workers.dev");
     }
 
     @Override
