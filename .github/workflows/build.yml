@@ -14,25 +14,34 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Build APK
+      - name: Build APK directly
         run: |
-          mkdir -p src/main/java/uz/diyorbek/tv
-          cp MainActivity.java src/main/java/uz/diyorbek/tv/MainActivity.java
-          cp AndroidManifest.xml src/main/AndroidManifest.xml
-          cat << 'EOF' > settings.gradle
-          pluginManagement {
-              repositories {
-                  google()
-                  mavenCentral()
-                  gradlePluginPortal()
-              }
-          }
-          rootProject.name = 'DiyorbekTV'
-          EOF
-          gradle wrapper --gradle-version 8.2
-          ./gradlew assembleDebug
+          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
+          PLATFORM=$(ls -d $ANDROID_HOME/platforms/android-* | sort -V | tail -n 1)
+          mkdir -p out/gen out/obj out/dex out/apk
+
+          $BUILD_TOOLS/aapt2 compile --dir res -o out/res.zip || true
+          $BUILD_TOOLS/aapt2 link -o out/unaligned.apk \
+            -I $PLATFORM/android.jar \
+            --manifest AndroidManifest.xml \
+            --min-sdk-version 21 \
+            --target-sdk-version 34 \
+            --version-code 1 \
+            --version-name 1.0.1 \
+            --java out/gen
+
+          javac -source 11 -target 11 -cp $PLATFORM/android.jar -d out/obj MainActivity.java out/gen/uz/diyorbek/tv/R.java
+          $BUILD_TOOLS/d8 --lib $PLATFORM/android.jar --output out/dex $(find out/obj -name "*.class")
+
+          cp out/unaligned.apk out/unsigned.apk
+          cd out/dex && zip -u ../unsigned.apk classes.dex && cd ../..
+
+          $BUILD_TOOLS/zipalign -p 4 out/unsigned.apk out/aligned.apk
+          keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=DiyorbekTV,O=Android,C=UZ"
+          $BUILD_TOOLS/apksigner sign --ks debug.keystore --ks-pass pass:android --out out/DiyorbekTV.apk out/aligned.apk
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: DiyorbekTV-APK
-          path: build/outputs/apk/debug/app-debug.apk
+          path: out/DiyorbekTV.apk
