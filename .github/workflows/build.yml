@@ -14,8 +14,6 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
       - name: Build APK
         run: |
           mkdir -p src/main/java/uz/diyorbek/tv
