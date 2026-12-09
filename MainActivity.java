@@ -24,7 +24,7 @@ public class MainActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
 
         webView.setWebViewClient(new WebViewClient());
-        webView.loadUrl("https://workers.dev");
+        webView.loadUrl("https://tv.diyorbek.workers.dev);
         setContentView(webView);
     }
 
