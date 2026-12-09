@@ -18,16 +18,39 @@ jobs:
         run: |
           BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
           PLATFORM=$(ls -d $ANDROID_HOME/platforms/android-* | sort -V | tail -n 1)
-          mkdir -p out/gen out/obj out/dex out/apk
+          mkdir -p out/gen out/obj out/dex
 
-          $BUILD_TOOLS/aapt2 compile --dir res -o out/res.zip || true
+          cat << 'EOF' > out/AndroidManifest.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://android.com"
+              package="uz.diyorbek.tv"
+              android:versionCode="1"
+              android:versionName="1.0.1">
+              <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="34" />
+              <uses-permission android:name="android.permission.INTERNET" />
+              <uses-feature android:name="android.software.leanback" android:required="false" />
+              <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+              <application
+                  android:label="Diyorbek TV"
+                  android:usesCleartextTraffic="true"
+                  android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true"
+                      android:screenOrientation="landscape">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                          <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
           $BUILD_TOOLS/aapt2 link -o out/unaligned.apk \
             -I $PLATFORM/android.jar \
-            --manifest AndroidManifest.xml \
-            --min-sdk-version 21 \
-            --target-sdk-version 34 \
-            --version-code 1 \
-            --version-name 1.0.1 \
+            --manifest out/AndroidManifest.xml \
             --java out/gen
 
           javac -source 11 -target 11 -cp $PLATFORM/android.jar -d out/obj MainActivity.java out/gen/uz/diyorbek/tv/R.java
