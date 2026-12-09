@@ -14,22 +14,34 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Generate Vector Icons & Build APK
+      - name: Build APK v2
         run: |
           BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
           PLATFORM=$(ls -d $ANDROID_HOME/platforms/android-* | sort -V | tail -n 1)
           mkdir -p out/gen out/obj out/dex out/res/drawable out/res_compiled
 
-          echo "PHZlY3RvciB4bWxuczphbmRyb2lkPSJodHRwOi8vc2NoZW1hcy5hbmRyb2lkLmNvbS9hcGsvcmVzL2FuZHJvaWQiIGFuZHJvaWQ6d2lkdGg9IjEwOGRwIiBhbmRyb2lkOmhlaWdodD0iMTA4ZHAiIGFuZHJvaWQ6dmlld3BvcnRXaWR0aD0iMTA4IiBhbmRyb2lkOnZpZXdwb3J0SGVpZ2h0PSIxMDgiPjxwYXRoIGFuZHJvaWQ6ZmlsbENvbG9yPSIjMGYxNzJhIiBhbmRyb2lkOnBhdGhEYXRhPSJNMCAwaDEwOHYxMDhIMHoiLz48cGF0aCBhbmRyb2lkOmZpbGxDb2xvcj0iIzAyODRjNyIgYW5kcm9pZDpwYXRoRGF0YT0iTTI0IDEyaDYwYTEyIDEyIDAgMCAxIDEyIDEydjYwYTEyIDEyIDAgMCAxLTEyIDEySDI0YTEyIDEyIDAgMCAxLTEyLTEyVjI0YTEyIDEyIDAgMCAxIDEyLTEyeiIvPjxwYXRoIGFuZHJvaWQ6ZmlsbENvbG9yPSIjMGYxNzJhIiBhbmRyb2lkOnBhdGhEYXRhPSJNMjggMTZoNTJhMTIgMTIgMCAwIDEgMTIgMTJ2NTJhMTIgMTIgMCAwIDEtMTIgMTJIMjhBMTIgMTIgMCAwIDEgMTYgODBWMjhBMTIgMTIgMCAwIDEgMjggMTZ6Ii8+PHBhdGggYW5kcm9pZDpmaWxsQ29sb3I9IiMzOGJkZjgiIGFuZHJvaWQ6cGF0aERhdGE9Ik00NCAzNHY0MGwzMi0yMHoiLz48L3ZlY3Rvcj4K" | base64 -d > out/res/drawable/ic_launcher.xml
+          cat << 'EOF' > out/res/drawable/ic_launcher.xml
+          <vector xmlns:android="http://android.com" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+            <path android:fillColor="#0f172a" android:pathData="M0 0h108v108H0z"/>
+            <path android:fillColor="#0284c7" android:pathData="M24 12h60a12 12 0 0 1 12 12v60a12 12 0 0 1-12 12H24a12 12 0 0 1-12-12V24a12 12 0 0 1 12-12z"/>
+            <path android:fillColor="#0f172a" android:pathData="M28 16h52a12 12 0 0 1 12 12v52a12 12 0 0 1-12 12H28A12 12 0 0 1 16 80V28A12 12 0 0 1 28 16z"/>
+            <path android:fillColor="#38bdf8" android:pathData="M44 34v40l32-20z"/>
+          </vector>
+          EOF
 
-          echo "PHZlY3RvciB4bWxuczphbmRyb2lkPSJodHRwOi8vc2NoZW1hcy5hbmRyb2lkLmNvbS9hcGsvcmVzL2FuZHJvaWQiIGFuZHJvaWQ6d2lkdGg9IjMyMGRwIiBhbmRyb2lkOmhlaWdodD0iMTgwZHAiIGFuZHJvaWQ6dmlld3BvcnRXaWR0aD0iMzIwIiBhbmRyb2lkOnZpZXdwb3J0SGVpZ2h0PSIxODAiPjxwYXRoIGFuZHJvaWQ6ZmlsbENvbG9yPSIjMGYxNzJhIiBhbmRyb2lkOnBhdGhEYXRhPSJNMCAwaDMyMHYxODBIMHoiLz48cGF0aCBhbmRyb2lkOmZpbGxDb2xvcj0iIzAyODRjNyIgYW5kcm9pZDpwYXRoRGF0YT0iTTEyIDEyaDI5NnYxNTZIMTJaIi8+PHBhdGggYW5kcm9pZDpmaWxsQ29sb3I9IiMwZjE3MmEiIGFuZHJvaWQ6cGF0aERhdGE9Ik0xOCAxOGgyODR2MTQ0SDE4eiIvPjxwYXRoIGFuZHJvaWQ6ZmlsbENvbG9yPSIjMzhiZGY4IiBhbmRyb2lkOnBhdGhEYXRhPSJNMTMwIDUwdjgwTDIwMCA5MHoiLz48L3ZlY3Rvcj4K" | base64 -d > out/res/drawable/tv_banner.xml
-
-          python3 -c 'import urllib.parse; open("out/AndroidManifest.xml","w").write(urllib.parse.unquote("%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22utf-8%22%3F%3E%0A%3Cmanifest%20xmlns%3Aandroid%3D%22http%3A//https://android.com"))'
+          cat << 'EOF' > out/res/drawable/tv_banner.xml
+          <vector xmlns:android="http://android.com" android:width="320dp" android:height="180dp" android:viewportWidth="320" android:viewportHeight="180">
+            <path android:fillColor="#0f172a" android:pathData="M0 0h320v180H0z"/>
+            <path android:fillColor="#0284c7" android:pathData="M12 12h296v156H12z"/>
+            <path android:fillColor="#0f172a" android:pathData="M18 18h284v144H18z"/>
+            <path android:fillColor="#38bdf8" android:pathData="M130 50v80L200 90z"/>
+          </vector>
+          EOF
 
           $BUILD_TOOLS/aapt2 compile --dir out/res -o out/res_compiled/res.zip
           $BUILD_TOOLS/aapt2 link -o out/unaligned.apk \
             -I $PLATFORM/android.jar \
-            --manifest out/AndroidManifest.xml \
+            --manifest AndroidManifest.xml \
             --java out/gen \
             out/res_compiled/res.zip
 
